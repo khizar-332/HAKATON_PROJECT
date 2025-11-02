@@ -1,0 +1,154 @@
+  :root {
+      --bg: #121212;
+      --surface: #1f1f1f;
+      --text: #e8eaed;
+      --text-secondary: #9aa0a6;
+      --accent: #8ab4f8;
+      --border: #303030;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Google Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 72px;
+      background: #1e1e1e;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      border-right: 1px solid var(--border);
+    }
+    .sidebar-item {
+      width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary); cursor: pointer; transition: 0.2s;
+    }
+    .sidebar-item:hover { background: var(--border); color: var(--text); }
+    .sidebar-item.active { background: var(--accent); color: #001d35; }
+    .sidebar-item svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 32px;
+      text-align: center;
+      position: relative;
+    }
+    .greeting { font-size: 36px; font-weight: 500; color: var(--accent); }
+
+    /* Chat Area */
+    .chat-area {
+      position: absolute;
+      top: 0;
+      left: 92px;
+      right: 60px;
+      bottom: 200px;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .message {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      line-height: 1.5;
+      font-size: 15px;
+      word-wrap: break-word;
+    }
+    .user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #001d35;
+      border-bottom-right-radius: 4px;
+    }
+    .ai {
+      align-self: flex-start;
+      background: var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Input Wrapper */
+    .input-wrapper {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .input-container {
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      width: 100%;
+    }
+    .icon { width: 20px; height: 20px; fill: var(--text-secondary); cursor: pointer; flex-shrink: 0; }
+    .send-icon { fill: var(--accent); display: none; }
+    .input-box {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 18px;
+    }
+    .input-box::placeholder { color: var(--text-secondary); }
+    .right-controls { display: flex; align-items: center; gap: 12px; }
+    .input-box:not(:placeholder-shown) ~ .right-controls .send-icon,
+    .input-box:focus ~ .right-controls .send-icon { display: block; }
+    .model-select {
+      background: transparent; border: none; color: var(--text-secondary); font-size: 14px; cursor: pointer;
+      padding-right: 16px;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%239aa0a6'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+      background-repeat: no-repeat; background-position: right center;
+    }
+    .tools-label { color: var(--text-secondary); font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    .bottom-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      background: var(--border); color: var(--text); border: none; padding: 10px 24px;
+      border-radius: 20px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { background: #3c4043; }
+
+    .avatar {
+      position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); color: #001d35; font-weight: 600; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .greeting { font-size: 32px; }
+      .input-container { padding: 14px 20px; gap: 12px; }
+      .btn { padding: 8px 20px; font-size: 13px; }
+      .chat-area { left: 76px; right: 36px; bottom: 180px; }
+    }
+    @media (max-width: 480px) {
+      .sidebar { width: 60px; gap: 20px; }
+      .sidebar-item svg { width: 18px; height: 18px; }
+      .main { padding: 24px 16px; gap: 24px; }
+      .greeting { font-size: 28px; }
+      .input-container { padding: 12px 16px; border-radius: 28px; gap: 10px; }
+      .icon, .send-icon { width: 18px; height: 18px; }
+      .input-box { font-size: 16px; }
+      .model-select, .tools-label { font-size: 13px; }
+      .bottom-buttons { gap: 8px; }
+      .btn { padding: 8px 16px; }
+      .avatar { width: 36px; height: 36px; top: 12px; right: 12px; font-size: 14px; }
+      .chat-area { left: 64px; right: 36px; bottom: 160px; }
+    }
